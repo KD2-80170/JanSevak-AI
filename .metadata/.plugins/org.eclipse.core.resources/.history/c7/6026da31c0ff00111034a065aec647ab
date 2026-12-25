@@ -1,0 +1,7 @@
+spring.application.name=Jan_Sevak_Ai
+server.port=8080
+spring.ai.ollama.base-url=http://localhost:11434
+spring.ai.ollama.chat.options.model=qwen3:8b
+spring.ai.ollama.chat.options.temperature=0.1
+spring.ai.ollama.embedding.options.model=bge-m3
+spring.ai.ollama.chat.options.num-ctx=4096
