@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Sevak AI — Citizen Welfare & Eligibility Engine</title>
+  <style>
+    :root {
+      --primary: #0f3d7a;
+      --primary-light: #eef4fc;
+      --accent: #e66a1f;
+      --green: #137333;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe3ee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    .tricolor-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #ff9933 33.3%, #ffffff 33.3% 66.6%, #138808 66.6%);
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 10px rgba(15, 61, 122, 0.15);
+    }
+    .header-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .brand p { font-size: 0.85rem; color: #cbd5e1; margin-top: 2px; }
+
+    .lang-pill {
+      display: flex;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .lang-btn.active { background: #ffffff; color: var(--primary); }
+
+    main { max-width: 840px; margin: 28px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 22px;
+    }
+
+    .section-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* Age Input Box */
+    .age-box {
+      background: var(--primary-light);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .age-input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    input[type="number"] {
+      width: 140px;
+      padding: 10px 14px;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #fff;
+      outline: none;
+    }
+    .age-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--primary);
+      transition: 0.15s;
+    }
+    .chip:hover { background: var(--primary); color: #fff; }
+
+    /* Category Checkboxes */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: 0.15s;
+      user-select: none;
+    }
+    .checkbox-item:hover { border-color: #93c5fd; }
+    .checkbox-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .checkbox-item.checked {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Optional Question */
+    .optional-field { margin-bottom: 18px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: #cf5b14; }
+    .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #cbd5e1;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .result-card { display: none; border-left: 5px solid var(--green); }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      background: #e6f4ea;
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .copy-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .answer-body {
+      white-space: pre-wrap;
+      font-size: 0.98rem;
+      color: #0f172a;
+      line-height: 1.75;
+    }
+    .portal-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .portal-footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🇮🇳 Jan Sevak AI</h1>
+        <p>Multilingual Age &amp; Category Welfare Scheme Finder</p>
+      </div>
+      <div class="lang-pill" role="group" aria-label="Select Language">
+        <button type="button" class="lang-btn active" data-lang="ENGLISH">English</button>
+        <button type="button" class="lang-btn" data-lang="MARATHI">मराठी</button>
+        <button type="button" class="lang-btn" data-lang="HINDI">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <!-- 1. Age Input -->
+      <div class="age-box">
+        <label class="section-label" for="ageInput">1. Enter Citizen's Age (in years)</label>
+        <div class="age-input-row">
+          <input type="number" id="ageInput" min="0" max="120" placeholder="e.g. 12" />
+          <div class="age-chips">
+            <button type="button" class="chip" onclick="setAge(12)">12 yrs (Girl Child)</button>
+            <button type="button" class="chip" onclick="setAge(21)">21 yrs (Youth)</button>
+            <button type="button" class="chip" onclick="setAge(35)">35 yrs (Adult)</button>
+            <button type="button" class="chip" onclick="setAge(65)">65 yrs (Senior)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Category Checkboxes -->
+      <span class="section-label">2. Filter by Scheme Categories (Check one or more, or leave unchecked for ALL)</span>
+      <div class="checkbox-grid" id="categoryCheckboxes">
+        <label class="checkbox-item">
+          <input type="checkbox" value="GIRL_CHILD" data-label="Daughter (Girl Child)" />
+          <span>👧 Daughter (Girl Child)</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" value="FARMER" data-label="Farmer / Agriculture" />
+          <span>🌾 Farmer</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" value="STUDENT" data-label="Student / Education" />
+          <span>🎓 Student</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" value="WOMEN" data-label="Women Empowerment" />
+          <span>👩 Women</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" value="SENIOR_CITIZEN" data-label="Senior Citizen / Elder" />
+          <span>👴 Senior Citizen</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" value="BUSINESS" data-label="Business / Mudra Loan" />
+          <span>💼 Business / Loan</span>
+        </label>
+      </div>
+
+      <!-- 3. Optional Custom Note -->
+      <div class="optional-field">
+        <label class="section-label" for="questionInput">3. Specific Requirement (Optional)</label>
+        <input type="text" id="questionInput" placeholder="e.g., My daughter is 12 years old, looking for savings or education scheme" />
+      </div>
+
+      <button type="button" class="submit-btn" id="submitBtn" onclick="checkEligibility()">
+        🔍 Check Eligibility &amp; Matching Schemes
+      </button>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      Running RAG retrieval, age eligibility rules &amp; translation...
+    </div>
+
+    <div class="card result-card" id="resultCard">
+      <div class="result-header">
+        <span class="badge" id="resultMetaBadge">ELIGIBILITY REPORT</span>
+        <button type="button" class="copy-btn" onclick="copyResult()">📋 Copy</button>
+      </div>
+	  
+	  let selectedLanguage = 'ENGLISH';
+	  // Language toggle
+	  document.querySelectorAll('.lang-btn').forEach(btn => {
+	  btn.addEventListener('click', () => {
+	  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+	  btn.classList.add('active');
+	  selectedLanguage = btn.dataset.lang;
+	  });
+	  });
+	  // Highlight checked category boxes
+	  document.querySelectorAll('#categoryCheckboxes input[type="checkbox"]').forEach(cb => {
+	  cb.addEventListener('change', () => {
+	  cb.closest('.checkbox-item').classList.toggle('checked', cb.checked);
+	  });
+	  });
+	  function setAge(age) {
+	  document.getElementById('ageInput').value = age;
+	  }
+	  async function postWithEndpointFallback(payload) {
+	  const endpoints = [
+	  '/api/schemes/query',
+	  '/api/query',
+	  '/api/chat',
+	  '/api/jansevak/query',
+	  '/api/citizen/query'
+	  ];
+	  let lastStatus = 404;
+	  for (const url of endpoints) {
+	  const res = await fetch(url, {
+	  method: 'POST',
+	  headers: { 'Content-Type': 'application/json' },
+	  body: JSON.stringify(payload)
+	  });
+	  if (res.status !== 404) {
+	  return res;
+	  }
+	  lastStatus = res.status;
+	  }
+	  throw new Error(Endpoint not found (HTTP ${lastStatus}). Check @PostMapping URL in your Controller.);
+	  }
+	  async function checkEligibility() {
+	  const ageVal = document.getElementById('ageInput').value.trim();
+	  const extraNote = document.getElementById('questionInput').value.trim();
+	  if (!ageVal || isNaN(ageVal) || Number(ageVal) < 0 || Number(ageVal) > 120) {
+	  alert('Please enter a valid age between 0 and 120.');
+	  return;
+	  }
+	  const age = parseInt(ageVal, 10);
+	  const checkedBoxes = Array.from(
+	  document.querySelectorAll('#categoryCheckboxes input[type="checkbox"]:checked')
+	  );
+	  // If exactly 1 checkbox is selected, pass its enum; if 0 or multiple, search ALL and pass selected labels in question
+	  const singleCategory = checkedBoxes.length === 1 ? checkedBoxes[0].value : 'ALL';
+	  const selectedLabels = checkedBoxes.map(cb => cb.dataset.label).join(', ');
+	  let question = Citizen age is ${age} years.;
+	  if (selectedLabels) {
+	  question +=  Interested categories: ${selectedLabels}.;
+	  }
+	  if (extraNote) {
+	  question +=  Specific details: ${extraNote}.;
+	  }
+	  question +=  List all eligible government welfare schemes for this age.;
+	  const btn = document.getElementById('submitBtn');
+	  const loader = document.getElementById('loader');
+	  const resultCard = document.getElementById('resultCard');
+	  btn.disabled = true;
+	  loader.style.display = 'block';
+	  resultCard.style.display = 'none';
+	  try {
+	  const response = await postWithEndpointFallback({
+	  sessionId: 'citizen-' + crypto.randomUUID(),
+	  language: selectedLanguage,
+	  category: singleCategory,
+	  age: age,
+	  question: question
+	  });
+	  if (!response.ok) {
+	  const errText = await response.text();
+	  throw new Error(Server returned status ${response.status}: ${errText});
+	  }
+	  const data = await response.json();
+	  const catDisplay = selectedLabels || 'ALL CATEGORIES';
+	  document.getElementById('resultMetaBadge').textContent =
+	  AGE: ${age} YRS • ${catDisplay.toUpperCase()} • ${data.language || selectedLanguage};
+	  document.getElementById('answerBody').textContent = data.answer;
+	  resultCard.style.display = 'block';
+	  } catch (err) {
+	  document.getElementById('resultMetaBadge').textContent = 'ENGINE ERROR';
+	  document.getElementById('answerBody').textContent = err.message;
+	  resultCard.style.display = 'block';
+	  } finally {
+	  btn.disabled = false;
+	  loader.style.display = 'none';
+	  }
+	  }
+	  function copyResult() {
+	  navigator.clipboard.writeText(document.getElementById('answerBody').textContent);
+	  alert('Copied to clipboard!');
+	  }
+

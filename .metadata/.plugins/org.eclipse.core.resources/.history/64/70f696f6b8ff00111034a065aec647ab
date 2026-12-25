@@ -1,0 +1,12 @@
+package com.example.demo.dto;
+
+import com.example.demo.dto.CitizenDtos.SchemeCategory;
+import com.example.demo.dto.CitizenDtos.SupportedLanguage;
+
+public record CitizenQueryResponse(
+		String sessionId,
+        SupportedLanguage language,
+        SchemeCategory category,
+        Integer age,
+        String question
+) {}

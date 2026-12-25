@@ -1,0 +1,32 @@
+package com.example.demo.dto;
+
+import javax.validation.constraints.Size;
+
+public final class CitizenDtos {
+
+    private CitizenDtos() {}
+
+    public enum SchemeCategory {
+        ALL, KISAN, KIDS, DAUGHTER, ELDERS, BUSINESS
+    }
+
+    public enum SupportedLanguage {
+        ENGLISH, HINDI, MARATHI
+    }
+
+    public record CitizenQueryRequest(
+            String sessionId,
+            SchemeCategory category,
+            SupportedLanguage language,
+            @NotBlank(message = "Question cannot be empty")
+            @Size(max = 1000, message = "Question must be under 1000 characters")
+            String question
+    ) {}
+
+    public record CitizenQueryResponse(
+            String sessionId,
+            String language,
+            String category,
+            String answer
+    ) {}
+}

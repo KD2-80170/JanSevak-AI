@@ -1,0 +1,26 @@
+[
+  {
+    "category": "KISAN",
+    "content": "Scheme: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) & Kisan Credit Card (KCC). Eligibility: Landholding farmer families (PM-KISAN) and cultivators/tenant farmers (KCC). Benefits: PM-KISAN provides Rs. 6,000/year in three Rs. 2,000 installments directly to bank accounts. KCC provides crop loans at an effective 4% interest rate upon timely repayment. Documents: Aadhaar Card, Land Ownership Records (7/12 extract / RTC), Bank Passbook."
+  },
+  {
+    "category": "KISAN",
+    "content": "Scheme: Pradhan Mantri Fasal Bima Yojana (PMFBY) & Soil Health Card. Eligibility: Farmers growing notified crops in notified areas, including sharecroppers and tenant farmers. Benefits: Comprehensive crop insurance against natural calamities and pests at low farmer premiums (2% Kharif, 1.5% Rabi, 5% commercial crops). Soil Health Card provides free soil testing. Documents: Aadhaar Card, Land Records / Tenancy Agreement, Bank Passbook, Sowing Certificate."
+  },
+  {
+    "category": "KIDS",
+    "content": "Scheme: National Means-cum-Merit Scholarship (NMMS) & PM CARES for Children. Eligibility: NMMS is for Class 9-12 students with 55%+ in Class 8 and family income under Rs. 3.5 lakh/year. PM CARES supports children who lost parents to COVID-19. Benefits: NMMS gives Rs. 12,000/year scholarship. PM CARES gives Rs. 10 lakh corpus at age 18 and Rs. 5 lakh health insurance. Documents: Aadhaar Card, Income Certificate, Birth Certificate, Marksheet."
+  },
+  {
+    "category": "DAUGHTER",
+    "content": "Scheme: Sukanya Samriddhi Yojana (SSY) & CBSE Udaan / NSIGSE. Eligibility: SSY is for girl children below 10 years (max 2 daughters per family). NSIGSE/Udaan supports SC/ST and meritorious girls in Class 9-12. Benefits: SSY offers high tax-free interest (min Rs. 250/year to max Rs. 1.5 lakh/year deposit) maturing at 21 years for education/marriage. NSIGSE gives Rs. 3,000 fixed deposit payable at age 18. Documents: Girl Child Birth Certificate, Parent Aadhaar & PAN."
+  },
+  {
+    "category": "ELDERS",
+    "content": "Scheme: Ayushman Vay Vandana Card (AB-PMJAY Senior Citizen) & Senior Citizen Savings Scheme (SCSS). Eligibility: Ayushman Vay Vandana covers all senior citizens aged 70+ regardless of income. SCSS covers citizens aged 60+ (IGNOAPS pension covers 60+ BPL). Benefits: Ayushman provides Rs. 5 lakh/year free hospital cover. SCSS provides quarterly interest on deposits up to Rs. 30 lakh. Documents: Aadhaar Card, Age Proof, Bank Passbook."
+  },
+  {
+    "category": "BUSINESS",
+    "content": "Scheme: Pradhan Mantri Mudra Yojana (PMMY), PMEGP & PM SVANidhi. Eligibility: Citizens starting/expanding micro or small non-farm enterprises (PMMY/PMEGP) or street vendors (SVANidhi). Benefits: PMMY provides collateral-free loans up to Rs. 20 lakh (Shishu up to 50k, Kishore up to 5L, Tarun up to 10L, Tarun Plus up to 20L). PMEGP offers 15%-35% subsidy on projects up to Rs. 50 lakh. SVANidhi gives Rs. 10k-50k working capital loans. Documents: Aadhaar, PAN, Udyam Registration / Project Report."
+  }
+]

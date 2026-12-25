@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Jan Sevak AI - Citizen Welfare Engine</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 780px; margin: 30px auto; background: #f0f4f8; padding: 20px; }
+        .card { background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+        h2 { color: #0f3d6e; margin-top: 0; }
+        .row { display: flex; gap: 12px; margin-bottom: 15px; }
+        select, textarea, button { padding: 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; }
+        select { flex: 1; }
+        textarea { width: 100%; box-sizing: border-box; height: 85px; margin-bottom: 14px; }
+        button { background: #0f3d6e; color: white; border: none; cursor: pointer; width: 100%; font-weight: 600; }
+        button:hover { background: #0a294a; }
+        #response { margin-top: 20px; white-space: pre-wrap; background: #f8fafc; border-left: 4px solid #0f3d6e; padding: 16px; border-radius: 6px; line-height: 1.65; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>🇮🇳 Jan Sevak AI — Multilingual Scheme & Eligibility Engine</h2>
+    <div class="row">
+        <select id="category">
+            <option value="ALL">All Categories</option>
+            <option value="KISAN">Kisan (Farmers)</option>
+            <option value="KIDS">Kids / Students</option>
+            <option value="DAUGHTER">Daughter (Girl Child)</option>
+            <option value="ELDERS">Elders (Senior Citizens)</option>
+            <option value="BUSINESS">Businessman / Entrepreneur</option>
+        </select>
+        <select id="language">
+            <option value="ENGLISH">English</option>
+            <option value="HINDI">हिंदी (Hindi)</option>
+            <option value="MARATHI">मराठी (Marathi)</option>
+        </select>
+    </div>
+    <textarea id="question" placeholder="Try: 'My daughter is 12 years old, can I open Sukanya Samriddhi?' or 'I need a 4 lakh business loan'"></textarea>
+    <button onclick="askJanSevak()">Check Eligibility & Schemes</button>
+    <div id="response">Your verified scheme details will appear here...</div>
+</div>
+
+<script>
+    const sessionId = "citizen-" + Math.floor(Math.random() * 100000);
+
+    async function askJanSevak() {
+        const resDiv = document.getElementById("response");
+        resDiv.innerText = "Running RAG retrieval, eligibility rules & translation...";
+
+        const payload = {
+            sessionId: sessionId,
+            category: document.getElementById("category").value,
+            language: document.getElementById("language").value,
+            question: document.getElementById("question").value
+        };
+
+        try {
+            const res = await fetch("/api/v1/jansevak/ask", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            resDiv.innerText = res.ok ? data.answer : (data.detail || "Request failed");
+        } catch (err) {
+            resDiv.innerText = "Network error: " + err;
+        }
+    }
+</script>
+</body>
+</html>
